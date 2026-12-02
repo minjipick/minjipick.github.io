@@ -415,42 +415,14 @@ var PICKLOG_LINKS = {
     min-width:0;
     display:flex;
     flex-direction:column;
-    gap:4px;
-  }
-
-  .meta{
-    display:flex;
-    align-items:center;
-    gap:6px;
-    margin-bottom:1px;
-    min-width:0;
-  }
-  .badge{
-    flex:none;
-    padding:1px 6px;
-    border-radius:6px;
-    font-size:10.5px;
-    font-weight:800;
-    letter-spacing:-0.01em;
-    line-height:1.5;
-  }
-  .badge.hot{background:#FFE7EC;color:#D9285C;}
-  .badge.new{background:#E6F6ED;color:#1F8A62;}
-  .rev{
-    margin-left:auto;
-    font-size:10.5px;
-    font-weight:600;
-    color:var(--muted-2);
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
+    justify-content:center;
   }
 
   .card h3{
     margin:0;
-    font-size:14.5px;
+    font-size:15px;
     font-weight:800;
-    line-height:1.38;
+    line-height:1.45;
     letter-spacing:-0.03em;
     color:var(--ink);
     word-break:keep-all;
@@ -458,37 +430,6 @@ var PICKLOG_LINKS = {
     -webkit-line-clamp:2;
     -webkit-box-orient:vertical;
     overflow:hidden;
-  }
-
-  .price{
-    display:flex;
-    align-items:baseline;
-    gap:6px;
-    flex-wrap:wrap;
-    font-size:12px;
-    line-height:1.4;
-  }
-  .price b{font-size:14px;font-weight:900;letter-spacing:-0.03em;color:var(--ink);}
-  .price s{color:var(--muted-2);font-weight:600;font-size:11.5px;}
-  .price i{font-style:normal;font-weight:800;color:var(--accent);font-size:11px;}
-  .price em{font-style:normal;font-weight:700;color:var(--muted);font-size:11.5px;}
-
-  .sub{
-    font-size:12.5px;
-    font-weight:700;
-    letter-spacing:-0.02em;
-    color:#6F6450;
-    word-break:keep-all;
-    line-height:1.4;
-  }
-  .sub b{color:var(--accent);font-weight:800;}
-
-  .opt{
-    font-size:11.5px;
-    font-weight:600;
-    letter-spacing:-0.01em;
-    color:var(--muted);
-    word-break:keep-all;
   }
 
   /* ── 빈 결과 ───────────────────────────────── */
@@ -605,7 +546,7 @@ var PICKLOG_LINKS = {
     .wrap{padding-top:30px;}
     .brand{font-size:26px;}
     .thumb{flex-basis:88px;width:88px;}
-    .card h3{font-size:15px;}
+    .card h3{font-size:15.5px;}
   }
 
   /* ── 섹션 머리 ──────────────────────────────── */
@@ -732,13 +673,7 @@ var PICKLOG_LINKS = {
     <a class="card" href="#" data-link="R008" data-cat="tech" data-num="R008" data-keywords="r008 텔레신 telesin 마스터샷 망원렌즈 망원 렌즈 그립킷 그립 아이폰 아이폰17프로 아이폰16프로 카메라 액세서리 촬영">
       <span class="thumb t-tech has-photo" aria-hidden="true"><img src="thumbs/r008.jpg" alt="" width="84" height="84" decoding="async"></span>
       <span class="info">
-        <span class="meta">
-          <span class="badge new">✨ NEW</span>
-          <span class="rev">아이폰 17 Pro / 16 Pro</span>
-        </span>
         <h3>텔레신 마스터샷 3.5배 망원렌즈 그립킷</h3>
-        <span class="opt">3.5배 망원렌즈 + 그립 일체형</span>
-        <span class="sub">👉 클릭하면 <b>[망원렌즈]</b> 바로 보기</span>
       </span>
     </a>
 
@@ -746,13 +681,7 @@ var PICKLOG_LINKS = {
     <a class="card" href="#" data-link="R009" data-cat="living" data-num="R009" data-keywords="r009 스테이지크 stageek gx3 젤펜 볼펜 블랙잉크 퀵드라이 0.7mm 문구 사무용품 필기구 의사 간호사">
       <span class="thumb t-living has-photo" aria-hidden="true"><img src="thumbs/r009.jpg" alt="" width="84" height="84" decoding="async"></span>
       <span class="info">
-        <span class="meta">
-          <span class="badge new">✨ NEW</span>
-          <span class="rev">0.7mm · 블랙잉크</span>
-        </span>
         <h3>스테이지크 GX3 블랙잉크 젤펜 0.7mm</h3>
-        <span class="opt">0.7mm 블랙잉크 · 3색+리필 세트</span>
-        <span class="sub">👉 클릭하면 <b>[젤펜]</b> 바로 보기</span>
       </span>
     </a>
 
@@ -760,13 +689,7 @@ var PICKLOG_LINKS = {
     <a class="card" href="#" data-link="R010" data-cat="living" data-num="R010" data-keywords="r010 나이키 nike nsw 테크플리스 하이웨스트 와이드 팬츠 핀턱 팬츠 바지 그레이 fv8053 fv8053-063 여성 츄리닝 밴딩">
       <span class="thumb t-living2 has-photo" aria-hidden="true"><img src="thumbs/r010.jpg" alt="" width="84" height="84" decoding="async"></span>
       <span class="info">
-        <span class="meta">
-          <span class="badge new">✨ NEW</span>
-          <span class="rev">그레이 · FV8053-063</span>
-        </span>
-        <h3>나이키 NSW 테크플리스 하이웨스트 여성 와이드 팬츠</h3>
-        <span class="opt">테크플리스 · 하이웨스트 와이드 핏</span>
-        <span class="sub">👉 클릭하면 <b>[와이드 팬츠]</b> 바로 보기</span>
+        <h3>나이키 NSW 테크플리스 하이웨스트 여성 와이드 팬츠 그레이</h3>
       </span>
     </a>
 
@@ -834,8 +757,6 @@ var PICKLOG_LINKS = {
         e.preventDefault();
         showToast(TOAST_MSG);
       });
-      const sub = a.querySelector('.sub');
-      if (sub) sub.insertAdjacentHTML('beforeend', ' <span class="soon">· 준비 중</span>');
     } else {
       a.setAttribute('href', url);
       a.setAttribute('target', '_blank');
