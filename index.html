@@ -4,14 +4,14 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>민지네 꿀템 | 살림 · 가전 · 일상템 — 영상 속 모든 제품 정보 👇</title>
-<meta name="description" content="민지네 꿀템 영상 속 모든 제품 정보 👇 궁금한 제품명을 검색해 쿠팡에서 바로 확인하세요." />
+<meta name="description" content="민지네 꿀템 영상에서 소개한 제품을 한눈에 모았어요. 클릭하면 쿠팡에서 바로 확인할 수 있습니다." />
 <meta name="theme-color" content="#F6EEDB" />
 <meta name="robots" content="index,follow" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="민지네 꿀템 | 살림 · 가전 · 일상템" />
 <meta property="og:title" content="민지네 꿀템 | 살림 · 가전 · 일상템 — 영상 속 모든 제품 정보 👇" />
-<meta property="og:description" content="궁금한 제품명을 검색해 쿠팡에서 바로 확인하세요." />
+<meta property="og:description" content="영상에서 소개한 제품을 한눈에. 클릭하면 쿠팡에서 바로 확인할 수 있어요." />
 <meta property="og:image" content="profile.png" />
 <meta name="twitter:card" content="summary_large_image" />
 
@@ -30,9 +30,11 @@
    아직 바꾸지 않은 상품을 누르면 안내 토스트가 뜹니다.
    ══════════════════════════════════════════════════════════════════ */
 var PICKLOG_LINKS = {
-  /* 2026-11-28 리뉴얼: 이전 P001~P008 상품은 모두 내렸습니다.
-     새 상품(R001~)의 쿠팡 파트너스 단축 링크를 여기에 추가하세요.
-     예) R001: 'https://link.coupang.com/a/abc123' */
+  /* 2026-12-03 · 1·2·3호. 새 상품도 같은 방식으로 한 줄씩 추가하면 됩니다.
+     예) R011: 'https://link.coupang.com/a/abc123' */
+  R008: 'https://link.coupang.com/a/i9V4Hqij0K', // 1호 텔레신 마스터샷 3.5배 망원렌즈 그립킷
+  R009: 'https://link.coupang.com/a/i9WibKN6HY', // 2호 스테이지크 STAGEEK GX3 블랙잉크 젤펜 0.7mm (판매자 제한 → 검색결과 링크)
+  R010: 'https://link.coupang.com/a/i9WdCBCU6S'  // 3호 나이키 NSW 테크플리스 하이웨스트 여성 와이드 팬츠 FV8053-063
 };
 </script>
 
@@ -100,7 +102,7 @@ var PICKLOG_LINKS = {
     width:100%;
     max-width:480px;
     margin:0 auto;
-    padding:22px 18px calc(34px + env(safe-area-inset-bottom));
+    padding:16px 16px calc(30px + env(safe-area-inset-bottom));
   }
 
   .sr-only{
@@ -111,11 +113,11 @@ var PICKLOG_LINKS = {
   .nw{white-space:nowrap;margin-left:.14em;}
 
   /* ── 프로필 헤더 ────────────────────────────── */
-  .hero{text-align:center;padding-top:6px;}
+  .hero{text-align:center;padding-top:2px;}
 
   .avatar{
-    width:92px;height:92px;
-    margin:0 auto 14px;
+    width:74px;height:74px;
+    margin:0 auto 11px;
     border-radius:50%;
     padding:4px;
     background:#fff;
@@ -131,7 +133,7 @@ var PICKLOG_LINKS = {
 
   .brand{
     margin:0;
-    font-size:24px;
+    font-size:22px;
     font-weight:800;
     letter-spacing:-0.04em;
     line-height:1.25;
@@ -147,8 +149,8 @@ var PICKLOG_LINKS = {
   }
 
   .tagline{
-    margin:9px 0 0;
-    font-size:15px;
+    margin:7px 0 0;
+    font-size:14px;
     font-weight:700;
     color:var(--ink-soft);
     letter-spacing:-0.02em;
@@ -156,7 +158,7 @@ var PICKLOG_LINKS = {
   }
 
   .biz-wrap{
-    margin-top:14px;
+    margin-top:11px;
     display:flex;
     justify-content:center;
   }
@@ -164,12 +166,12 @@ var PICKLOG_LINKS = {
     display:inline-flex;
     align-items:center;
     gap:7px;
-    padding:10px 20px;
-    border-radius:14px;
+    padding:9px 16px;
+    border-radius:13px;
     background:#fff;
     border:1px solid rgba(0,0,0,0.08);
     box-shadow:0 2px 8px rgba(45,35,20,0.06);
-    font-size:14px;
+    font-size:13.5px;
     font-weight:700;
     color:var(--ink);
     cursor:pointer;
@@ -181,20 +183,20 @@ var PICKLOG_LINKS = {
   .socials{
     display:flex;
     justify-content:center;
-    gap:7px;
-    margin-top:14px;
+    gap:6px;
+    margin-top:10px;
     flex-wrap:wrap;
   }
   .social{
     display:inline-flex;
     align-items:center;
     gap:6px;
-    padding:7px 12px 7px 10px;
+    padding:6px 11px 6px 9px;
     border-radius:999px;
     background:rgba(255,255,255,.72);
     border:1px solid rgba(190,165,120,.32);
     color:var(--ink-soft);
-    font-size:12px;
+    font-size:11.5px;
     font-weight:700;
     text-decoration:none;
     transition:transform .16s ease,background .16s ease;
@@ -348,8 +350,8 @@ var PICKLOG_LINKS = {
   .card{
     display:flex;
     align-items:center;
-    gap:13px;
-    padding:12px;
+    gap:12px;
+    padding:11px;
     border-radius:var(--radius);
     background:var(--card);
     border:1px solid rgba(255,255,255,.9);
@@ -413,7 +415,7 @@ var PICKLOG_LINKS = {
     min-width:0;
     display:flex;
     flex-direction:column;
-    gap:3px;
+    gap:4px;
   }
 
   .meta{
@@ -480,6 +482,14 @@ var PICKLOG_LINKS = {
     line-height:1.4;
   }
   .sub b{color:var(--accent);font-weight:800;}
+
+  .opt{
+    font-size:11.5px;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--muted);
+    word-break:keep-all;
+  }
 
   /* ── 빈 결과 ───────────────────────────────── */
   .empty{
@@ -598,6 +608,25 @@ var PICKLOG_LINKS = {
     .card h3{font-size:15px;}
   }
 
+  /* ── 섹션 머리 ──────────────────────────────── */
+  .sec-head{margin:18px 2px 9px;}
+  .sec-head h2{
+    margin:0;
+    font-size:15px;
+    font-weight:800;
+    letter-spacing:-0.03em;
+    color:var(--ink);
+  }
+  .sec-head h2 .cnt{color:var(--accent);font-weight:900;margin-left:1px;}
+  .sec-head p{
+    margin:3px 0 0;
+    font-size:11.5px;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--muted-2);
+    word-break:keep-all;
+  }
+
   /* ── 준비 중(빈 상태) ───────────────────────── */
   .coming{
     padding:34px 20px 32px;
@@ -634,7 +663,7 @@ var PICKLOG_LINKS = {
 
   <header class="hero">
     <div class="avatar">
-      <img src="profile.png" alt="민지로그 프로필" width="92" height="92" />
+      <img src="profile.png" alt="민지로그 프로필" width="74" height="74" />
     </div>
 
     <h1 class="brand">
@@ -692,15 +721,55 @@ var PICKLOG_LINKS = {
 
   <p class="results" id="results" aria-live="polite" hidden style="display:none">전체 <strong>0</strong>개 상품</p>
 
+  <div class="sec-head">
+    <h2>오늘의 꿀템 <span class="cnt">3</span></h2>
+    <p>영상에서 소개한 제품을 순서대로 모았어요</p>
+  </div>
+
   <div class="cards" id="cards">
 
-    <!-- 2026-11-28 리뉴얼 준비: 이전 P001~P008 상품 카드는 전부 내렸습니다 -->
-    <div class="coming" role="status">
-      <span class="coming-em" aria-hidden="true">✨</span>
-      <h2>새로운 꿀템을 준비 중이에요</h2>
-      <p>더 신박하고 실사용 만족도 높은 아이템만 골라서<br>첫 편이 올라오는 대로 이곳에 하나씩 정리해 둘게요.</p>
-      <p class="coming-sub">그동안 궁금한 건 유튜브·인스타 DM으로 편하게 물어봐 주세요!</p>
-    </div>
+    <!-- 1호 · 텔레신 마스터샷 3.5배 망원렌즈 그립킷 -->
+    <a class="card" href="#" data-link="R008" data-cat="tech" data-num="R008" data-keywords="r008 텔레신 telesin 마스터샷 망원렌즈 망원 렌즈 그립킷 그립 아이폰 아이폰17프로 아이폰16프로 카메라 액세서리 촬영">
+      <span class="thumb t-tech has-photo" aria-hidden="true"><img src="thumbs/r008.jpg" alt="" width="84" height="84" decoding="async"></span>
+      <span class="info">
+        <span class="meta">
+          <span class="badge new">✨ NEW</span>
+          <span class="rev">아이폰 17 Pro / 16 Pro</span>
+        </span>
+        <h3>텔레신 마스터샷 3.5배 망원렌즈 그립킷</h3>
+        <span class="price"><b>258,000원</b></span>
+        <span class="sub">👉 클릭하면 <b>[망원렌즈]</b> 바로 보기</span>
+      </span>
+    </a>
+
+    <!-- 2호 · 스테이지크 STAGEEK GX3 블랙잉크 젤펜 -->
+    <a class="card" href="#" data-link="R009" data-cat="living" data-num="R009" data-keywords="r009 스테이지크 stageek gx3 젤펜 볼펜 블랙잉크 퀵드라이 0.7mm 문구 사무용품 필기구 의사 간호사">
+      <span class="thumb t-living has-photo" aria-hidden="true"><img src="thumbs/r009.jpg" alt="" width="84" height="84" decoding="async"></span>
+      <span class="info">
+        <span class="meta">
+          <span class="badge new">✨ NEW</span>
+          <span class="rev">0.7mm · 블랙잉크</span>
+        </span>
+        <h3>스테이지크 GX3 블랙잉크 젤펜 0.7mm</h3>
+        <span class="price"><b>9,700원~</b></span>
+        <span class="opt">3색+리필 세트 22,310원</span>
+        <span class="sub">👉 클릭하면 <b>[젤펜]</b> 바로 보기</span>
+      </span>
+    </a>
+
+    <!-- 3호 · 나이키 NSW 테크플리스 하이웨스트 와이드 팬츠 -->
+    <a class="card" href="#" data-link="R010" data-cat="living" data-num="R010" data-keywords="r010 나이키 nike nsw 테크플리스 하이웨스트 와이드 팬츠 핀턱 팬츠 바지 그레이 fv8053 fv8053-063 여성 츄리닝 밴딩">
+      <span class="thumb t-living2 has-photo" aria-hidden="true"><img src="thumbs/r010.jpg" alt="" width="84" height="84" decoding="async"></span>
+      <span class="info">
+        <span class="meta">
+          <span class="badge new">✨ NEW</span>
+          <span class="rev">그레이 · FV8053-063</span>
+        </span>
+        <h3>나이키 NSW 테크플리스 하이웨스트 여성 와이드 팬츠</h3>
+        <span class="price"><b>161,000원</b></span>
+        <span class="sub">👉 클릭하면 <b>[와이드 팬츠]</b> 바로 보기</span>
+      </span>
+    </a>
 
   </div>
 
@@ -712,7 +781,7 @@ var PICKLOG_LINKS = {
 
   <div class="notice">
     <span class="i" aria-hidden="true">💡</span>
-    <span>새 상품이 올라오면 표시 가격은 <strong>그 시점 기준</strong>이에요. 금방 바뀔 수 있으니 결제 전에 쿠팡 상품 페이지에서 최종 가격과 재고를 꼭 확인해 주세요.</span>
+    <span>표시된 가격은 <strong>2026.12.03 기준</strong>이에요. 금방 바뀔 수 있으니 결제 전에 쿠팡 상품 페이지에서 최종 가격과 재고를 꼭 확인해 주세요.</span>
   </div>
 
   <footer class="foot">
