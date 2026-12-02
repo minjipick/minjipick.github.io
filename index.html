@@ -209,7 +209,7 @@ var PICKLOG_LINKS = {
   .social.th svg{fill:#3B2A22;}
 
   /* ── 검색 ───────────────────────────────────── */
-  .search-block{margin-top:26px;}
+  .search-block{margin-top:20px;}
 
   .search-field{
     display:flex;
@@ -335,13 +335,15 @@ var PICKLOG_LINKS = {
   .tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 
   .results{
-    margin:0 0 10px;
+    display:none;
+    margin:2px 0 10px;
     padding:0 4px;
     font-size:11.5px;
     font-weight:600;
     letter-spacing:-0.01em;
     color:var(--muted-2);
   }
+  .results.show{display:block;}
   .results strong{color:var(--ink-soft);font-weight:800;}
 
   /* ── 상품 카드 ──────────────────────────────── */
@@ -632,24 +634,21 @@ var PICKLOG_LINKS = {
     </nav>
   </header>
 
-  <section class="search-block" hidden style="display:none">
+  <section class="search-block">
     <label class="sr-only" for="q">제품명 검색</label>
     <div class="search-field">
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-      <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="검색어를 입력해주세요." aria-describedby="results" />
+      <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="🔍 찾는 상품명을 검색해 보세요" aria-describedby="results" />
       <button type="button" class="clear" id="qClear" aria-label="검색어 지우기" hidden>✕</button>
     </div>
 
-    <p class="guide">👆 검색창에 제품을 적어 검색해서 찾아요</p>
-
     <div class="quick" role="group" aria-label="빠른 검색">
-      <button type="button" data-q="가습기">가습기</button>
-      <button type="button" data-q="청소기">청소기</button>
-      <button type="button" data-q="무드등">무드등</button>
-      <button type="button" data-q="충전기">충전기</button>
-      <button type="button" data-q="에어프라이어">에어프라이어</button>
-      <button type="button" data-q="히터">히터</button>
-      <button type="button" data-q="마사지건">마사지건</button>
+      <button type="button" data-q="망원렌즈">망원렌즈</button>
+      <button type="button" data-q="텔레신">텔레신</button>
+      <button type="button" data-q="젤펜">젤펜</button>
+      <button type="button" data-q="볼펜">볼펜</button>
+      <button type="button" data-q="나이키">나이키</button>
+      <button type="button" data-q="팬츠">팬츠</button>
     </div>
   </section>
 
@@ -660,9 +659,9 @@ var PICKLOG_LINKS = {
     <button class="tab" role="tab" id="tab-kitchen" aria-selected="false" aria-controls="cards" data-filter="kitchen">주방·계절</button>
   </div>
 
-  <p class="results" id="results" aria-live="polite" hidden style="display:none">전체 <strong>0</strong>개 상품</p>
+  <p class="results" id="results" aria-live="polite"></p>
 
-  <div class="sec-head">
+  <div class="sec-head" id="secHead">
     <h2>오늘의 꿀템 <span class="cnt">3</span></h2>
     <p>영상에서 소개한 제품을 순서대로 모았어요</p>
   </div>
@@ -695,7 +694,7 @@ var PICKLOG_LINKS = {
 
   </div>
 
-  <div class="empty" id="empty" style="display:none">
+  <div class="empty" id="empty">
     <span class="em" aria-hidden="true">🔍</span>
     <p><b id="emptyQ"></b>에 맞는 상품을 못 찾았어요.<br>제품명 일부만 적어서 다시 검색해 보세요.</p>
     <button type="button" id="resetBtn">전체 상품 보기</button>
@@ -771,11 +770,19 @@ var PICKLOG_LINKS = {
   const emptyBox = document.getElementById('empty');
   const emptyQ = document.getElementById('emptyQ');
   const tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  const secHead = document.getElementById('secHead');
   const cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
 
   // 비교용 정규화: 소문자 + 공백·기호 제거 ("USB-C" → "usbc", "P 003" → "p003")
   function norm(s) {
     return String(s || '').toLowerCase().replace(/[\s\-_.,·/()]+/g, '');
+  }
+  // 초성 검색용: 한글을 초성으로 ("텔레신" → "ㅌㄹㅅ")
+  const CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+  function choseong(s) {
+    return norm(String(s || '').replace(/[가-힣]/g, function (ch) {
+      return CHO[Math.floor((ch.charCodeAt(0) - 44032) / 588)];
+    }));
   }
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -785,16 +792,19 @@ var PICKLOG_LINKS = {
 
   cards.forEach(function (card) {
     card._hay = norm(card.textContent + ' ' + (card.getAttribute('data-keywords') || ''));
+    card._cho = choseong(card.textContent + ' ' + (card.getAttribute('data-keywords') || ''));
   });
 
   let activeCat = 'all';
 
-  // 'p1' · 'P001' · '001' · '1' → 'P001'
+  // 'r8' · 'R008' → 'R008' (명시적으로 번호를 친 경우에만 상품 하나로 고정)
   function asNumber(q) {
-    const m = norm(q).match(/^p?0*(\d{1,3})$/);
+    const m = norm(q).match(/^[rp]0*(\d{1,3})$/);
     if (!m) return null;
-    return 'P' + String(parseInt(m[1], 10)).padStart(3, '0');
+    return 'R' + String(parseInt(m[1], 10)).padStart(3, '0');
   }
+  function isIdQuery(q) { return /^[rp]\d{1,3}$/.test(q); }
+  function hasJamo(q) { return /[ㄱ-ㅎ]/.test(q); }
 
   function syncTabs() {
     tabs.forEach(function (t) {
@@ -812,7 +822,7 @@ var PICKLOG_LINKS = {
   function apply() {
     const raw = input.value.trim();
     const q = norm(raw);
-    const num = q ? asNumber(raw) : null;
+    const num = (q && isIdQuery(q)) ? asNumber(q) : null;
     const pin = pinnedNum;
     let shown = 0;
 
@@ -826,14 +836,12 @@ var PICKLOG_LINKS = {
       let match;
       if (pin) {
         match = card.getAttribute('data-num') === pin;
+      } else if (num !== null) {
+        // 'R008'처럼 상품번호를 직접 찍었을 때는 그 상품 하나만
+        match = card.getAttribute('data-num') === num;
       } else if (q) {
-        if (num !== null && /^p?\d+$/.test(q)) {
-          // 상품번호만 입력했을 때는 그 상품 하나만 ("6" → P006)
-          match = card.getAttribute('data-num') === num;
-        } else {
-          match = card.getAttribute('data-num') === num ||
-                  card._hay.indexOf(q) !== -1;
-        }
+        match = card._hay.indexOf(q) !== -1 ||
+                (hasJamo(q) && card._cho.indexOf(q) !== -1);
       } else {
         match = activeCat === 'all' || card.getAttribute('data-cat') === activeCat;
       }
@@ -845,7 +853,7 @@ var PICKLOG_LINKS = {
       results.innerHTML = '<strong>' + shown + '</strong>개 상품';
     } else if (q) {
       results.innerHTML = shown
-        ? (num !== null && /^p?\d+$/.test(q)
+        ? (num !== null
             ? '<strong>' + shown + '</strong>개 상품'
             : '<strong>' + shown + '</strong>개 찾았어요 · “' + esc(raw) + '”')
         : '“' + esc(raw) + '” 검색 결과가 없어요';
@@ -853,6 +861,8 @@ var PICKLOG_LINKS = {
       results.innerHTML = (activeCat === 'all' ? '전체 ' : '') + '<strong>' + shown + '</strong>개 상품';
     }
 
+    results.classList.toggle('show', Boolean(q || pin));
+    secHead.hidden = Boolean(q || pin);
     emptyBox.classList.toggle('show', shown === 0);
     emptyQ.textContent = raw ? '“' + raw + '”' : (pin ? '요청하신 상품' : '이 카테고리');
     clearBtn.hidden = input.value.length === 0;
@@ -913,7 +923,7 @@ var PICKLOG_LINKS = {
   const seed = new URLSearchParams(location.search).get('q') ||
                (location.hash ? decodeURIComponent(location.hash.slice(1)) : '');
   if (seed) {
-    const seedNum = /^p?\d{1,3}$/.test(norm(seed)) ? asNumber(seed) : null;
+    const seedNum = /^[rp]?\d{1,3}$/.test(norm(seed)) ? asNumber(seed) : null;
     if (seedNum) {
       pinnedNum = seedNum;
     } else {
